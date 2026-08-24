@@ -22,7 +22,7 @@ cd FEMaster
 | Spectra | 1.0.1 | [Spectra](https://github.com/yixuan/spectra) |
 | argparse | 3.2 | [argparse](https://github.com/p-ranav/argparse) |
 
-Eigen, Spectra, and argparse are header-only dependencies. The versions used by the FEMaster release builds can be installed with:
+Eigen, Spectra, and argparse are header-only dependencies. The versions used by FEMaster can be installed with:
 
 ```bash
 cmake -E make_directory deps/include
@@ -51,22 +51,149 @@ deps/
 
 ### Optional dependencies
 
-Additional dependencies are required depending on the selected build preset.
+Optional dependencies are only required when the corresponding build preset is used.
 
-| Component | Used for | Platforms | Installation |
-|---|---|---|---|
-| Ninja | Ninja-based CMake builds | Linux, Windows, macOS | [Ninja](https://github.com/ninja-build/ninja/releases) |
-| OpenMP | Parallel CPU loops | Linux, Windows, macOS | Compiler/runtime dependent |
-| Intel oneAPI / oneMKL | MKL and PARDISO solver backend | Linux, Windows | [Intel oneAPI](https://www.intel.com/content/www/us/en/developer/tools/oneapi/oneapi-toolkit-download.html) |
-| NVIDIA CUDA Toolkit | CUDA solver backends | Linux, Windows | [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads) |
-| NVIDIA cuDSS | GPU sparse direct solver | Linux, Windows | [cuDSS](https://developer.nvidia.com/cudss-downloads) |
-| Visual Studio | MSVC compiler and Windows build tools | Windows | [Visual Studio](https://visualstudio.microsoft.com/downloads/) |
-| Apple Accelerate | Accelerated linear algebra | macOS | Included with macOS / Apple SDK |
-| LLVM libomp | OpenMP runtime for Apple Clang | macOS | `brew install libomp` |
+<details>
+<summary><strong>Ninja</strong></summary>
+
+Ninja is used by the Ninja-based CMake presets.
+
+**Platforms:** Linux, Windows, macOS
+
+Download:
+
+[Ninja Releases](https://github.com/ninja-build/ninja/releases)
+
+On macOS:
+
+```bash
+brew install ninja
+```
+
+</details>
+
+<details>
+<summary><strong>OpenMP</strong></summary>
+
+OpenMP enables parallel FEMaster CPU loops.
+
+**Platforms:** Linux, Windows, macOS
+
+On Linux, OpenMP is usually provided by the selected compiler.
+
+On Windows, OpenMP support depends on the selected MSVC or IntelLLVM toolchain.
+
+On macOS, Apple Clang requires an external OpenMP runtime:
+
+```bash
+brew install libomp
+```
+
+</details>
+
+<details>
+<summary><strong>Intel oneAPI / oneMKL</strong></summary>
+
+Intel oneMKL provides the MKL/PARDISO sparse and dense solver backend.
+
+**Platforms:** Linux, Windows
+
+Download:
+
+[Intel oneAPI Toolkit](https://www.intel.com/content/www/us/en/developer/tools/oneapi/oneapi-toolkit-download.html)
+
+Before configuring an MKL build, initialize the oneAPI environment.
+
+Linux:
+
+```bash
+source /opt/intel/oneapi/setvars.sh
+```
+
+Windows:
+
+```cmd
+call "C:\Program Files (x86)\Intel\oneAPI\setvars.bat"
+```
+
+</details>
+
+<details>
+<summary><strong>NVIDIA CUDA Toolkit</strong></summary>
+
+The NVIDIA CUDA Toolkit is required for CUDA-enabled FEMaster builds.
+
+**Platforms:** Linux, Windows
+
+Download:
+
+[CUDA Toolkit](https://developer.nvidia.com/cuda-downloads)
+
+</details>
+
+<details>
+<summary><strong>NVIDIA cuDSS</strong></summary>
+
+NVIDIA cuDSS provides the GPU sparse direct solver backend.
+
+**Platforms:** Linux, Windows
+
+Download:
+
+[cuDSS](https://developer.nvidia.com/cudss-downloads)
+
+Set `CUDSS_DIR` to the cuDSS installation before configuring.
+
+Linux:
+
+```bash
+export CUDSS_DIR=/path/to/cudss
+```
+
+Windows PowerShell:
+
+```powershell
+$env:CUDSS_DIR = "C:\path\to\cudss"
+```
+
+</details>
+
+<details>
+<summary><strong>Visual Studio</strong></summary>
+
+Visual Studio provides the MSVC compiler and Windows build tools.
+
+**Platform:** Windows
+
+Download:
+
+[Visual Studio](https://visualstudio.microsoft.com/downloads/)
+
+Install the **Desktop development with C++** workload.
+
+</details>
+
+<details>
+<summary><strong>Apple Accelerate</strong></summary>
+
+Apple Accelerate provides optimized linear algebra routines for macOS.
+
+**Platform:** macOS
+
+Accelerate is included with macOS and the Apple SDK and requires no additional installation.
+
+Documentation:
+
+[Apple Accelerate](https://developer.apple.com/documentation/accelerate)
+
+</details>
 
 ---
 
-## 3. Windows
+## 3. Compile FEMaster
+
+<details>
+<summary><strong>Windows</strong></summary>
 
 ### Available presets
 
@@ -79,7 +206,7 @@ Additional dependencies are required depending on the selected build preset.
 | `windows-intel-mkl` | IntelLLVM | — | ✓ | — | — |
 | `windows-intel-mkl-omp` | IntelLLVM | ✓ | ✓ | — | — |
 
-Configure and build using:
+Configure and build with:
 
 ```powershell
 cmake --preset <preset> `
@@ -88,21 +215,22 @@ cmake --preset <preset> `
 cmake --build --preset <preset>
 ```
 
-For Intel oneMKL builds, initialize the oneAPI environment first:
+For Intel oneMKL presets, initialize the oneAPI environment first:
 
 ```cmd
 call "C:\Program Files (x86)\Intel\oneAPI\setvars.bat"
 ```
 
-For cuDSS builds, define the installation directory before configuring:
+For cuDSS presets, define `CUDSS_DIR` before configuring:
 
 ```powershell
 $env:CUDSS_DIR = "C:\path\to\cudss"
 ```
 
----
+</details>
 
-## 4. Linux / WSL
+<details>
+<summary><strong>Linux / WSL</strong></summary>
 
 The same Linux presets can be used on native Linux systems and inside WSL.
 
@@ -121,7 +249,7 @@ The same Linux presets can be used on native Linux systems and inside WSL.
 | `linux-cuda-mkl-omp` | ✓ | ✓ | ✓ | — |
 | `linux-full` | ✓ | ✓ | ✓ | ✓ |
 
-Configure and build using:
+Configure and build with:
 
 ```bash
 cmake --preset <preset> \
@@ -130,21 +258,22 @@ cmake --preset <preset> \
 cmake --build --preset <preset>
 ```
 
-For Intel oneMKL builds, initialize the oneAPI environment first:
+For Intel oneMKL presets, initialize the oneAPI environment first:
 
 ```bash
 source /opt/intel/oneapi/setvars.sh
 ```
 
-For cuDSS builds, define the installation directory before configuring:
+For cuDSS presets, define `CUDSS_DIR` before configuring:
 
 ```bash
 export CUDSS_DIR=/path/to/cudss
 ```
 
----
+</details>
 
-## 5. macOS
+<details>
+<summary><strong>macOS</strong></summary>
 
 ### Available presets
 
@@ -155,7 +284,7 @@ export CUDSS_DIR=/path/to/cudss
 | `macos-omp` | ✓ | — |
 | `macos-omp-accelerate` | ✓ | ✓ |
 
-Configure and build using:
+Configure and build with:
 
 ```bash
 cmake --preset <preset> \
@@ -164,15 +293,15 @@ cmake --preset <preset> \
 cmake --build --preset <preset>
 ```
 
-Apple Accelerate is part of macOS and the Apple SDK and requires no additional installation.
+Apple Accelerate is included with macOS and the Apple SDK.
 
-OpenMP with Apple Clang requires LLVM `libomp`:
+For OpenMP builds, install LLVM `libomp`:
 
 ```bash
 brew install libomp
 ```
 
-For OpenMP presets, configure with the Homebrew `libomp` installation:
+Then configure the OpenMP runtime:
 
 ```bash
 LIBOMP_PREFIX="$(brew --prefix libomp)"
@@ -192,3 +321,5 @@ For Apple Silicon, the target architecture can additionally be specified with:
 ```bash
 -DCMAKE_OSX_ARCHITECTURES=arm64
 ```
+
+</details>
