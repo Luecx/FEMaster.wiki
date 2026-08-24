@@ -14,8 +14,8 @@ cd FEMaster</code></pre>
 <h1>2. Dependencies</h1>
 
 <details>
-<summary><strong>Required dependencies</strong></summary>
 
+<summary><strong>Required dependencies</strong></summary>
 <br>
 
 <div align="center">
