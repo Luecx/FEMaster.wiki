@@ -1,19 +1,17 @@
-<h1>Compilation</h1>
-
 <p>
   FEMaster uses CMake presets for the supported build configurations on Windows, Linux/WSL, and macOS.
 </p>
 
 <br>
 
-<h2>1. Clone FEMaster</h2>
+<h1>1. Clone FEMaster</h1>
 
 <pre><code>git clone https://github.com/Luecx/FEMaster.git
 cd FEMaster</code></pre>
 
 <br>
 
-<h2>2. Dependencies</h2>
+<h1>2. Dependencies</h1>
 
 <details>
 <summary><strong>Required dependencies</strong></summary>
@@ -177,7 +175,9 @@ cmake -E copy_directory deps/argparse/include/argparse deps/include/argparse</co
 
 <hr>
 
-<h3>Environment setup</h3>
+<br>
+
+<p><strong>Environment setup</strong></p>
 
 <p>
   Some optional solver backends require additional environment configuration before running CMake.
@@ -185,7 +185,7 @@ cmake -E copy_directory deps/argparse/include/argparse deps/include/argparse</co
 
 <br>
 
-<h4>Intel oneAPI / oneMKL</h4>
+<p><strong>Intel oneAPI / oneMKL</strong></p>
 
 <p>
   For oneMKL builds, initialize the Intel oneAPI environment before configuring FEMaster.
@@ -201,7 +201,7 @@ cmake -E copy_directory deps/argparse/include/argparse deps/include/argparse</co
 
 <br>
 
-<h4>NVIDIA cuDSS</h4>
+<p><strong>NVIDIA cuDSS</strong></p>
 
 <p>
   For cuDSS builds, set <code>CUDSS_DIR</code> to the cuDSS installation directory before configuring FEMaster.
@@ -221,14 +221,14 @@ cmake -E copy_directory deps/argparse/include/argparse deps/include/argparse</co
 
 <br>
 
-<h2>3. Compile FEMaster</h2>
+<h1>3. Compile FEMaster</h1>
 
 <details>
 <summary><strong>Windows</strong></summary>
 
 <br>
 
-<h3>Available presets</h3>
+<p><strong>Available presets</strong></p>
 
 <div align="center">
 <table>
@@ -335,7 +335,9 @@ cmake --build --preset &lt;preset&gt;</code></pre>
   The same Linux presets can be used on native Linux systems and inside WSL.
 </p>
 
-<h3>Available presets</h3>
+<br>
+
+<p><strong>Available presets</strong></p>
 
 <div align="center">
 <table>
@@ -459,7 +461,7 @@ cmake --build --preset &lt;preset&gt;</code></pre>
 
 <br>
 
-<h3>Available presets</h3>
+<p><strong>Available presets</strong></p>
 
 <div align="center">
 <table>
