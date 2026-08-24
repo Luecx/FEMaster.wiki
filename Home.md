@@ -52,7 +52,7 @@ FEMaster can be compiled on:
 
 For dependencies, build presets, and platform-specific instructions, see:
 
-### → [[Compilation]]
+**[[Compilation]]**
 
 <br>
 
