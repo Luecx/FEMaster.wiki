@@ -195,7 +195,7 @@ Documentation:
 <details>
 <summary><strong>Windows</strong></summary>
 
-### Available presets
+### Windows compilation
 
 | Preset | Compiler | OpenMP | oneMKL | CUDA | cuDSS |
 |---|---|:---:|:---:|:---:|:---:|
@@ -232,9 +232,9 @@ $env:CUDSS_DIR = "C:\path\to\cudss"
 <details>
 <summary><strong>Linux / WSL</strong></summary>
 
-The same Linux presets can be used on native Linux systems and inside WSL.
+### Linux compilation
 
-### Available presets
+The same Linux presets can be used on native Linux systems and inside WSL.
 
 | Preset | OpenMP | oneMKL | CUDA | cuDSS |
 |---|:---:|:---:|:---:|:---:|
@@ -275,7 +275,7 @@ export CUDSS_DIR=/path/to/cudss
 <details>
 <summary><strong>macOS</strong></summary>
 
-### Available presets
+### MacOS / ARM compilation
 
 | Preset | OpenMP | Accelerate |
 |---|:---:|:---:|
