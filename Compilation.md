@@ -58,6 +58,11 @@ cd FEMaster</code></pre>
       <td>3.2 or higher</td>
       <td><a href="https://github.com/p-ranav/argparse">argparse</a></td>
     </tr>
+    <tr>
+      <td>LZ4</td>
+      <td>Development headers and library required for FEMR compression</td>
+      <td>Platform-specific; see below</td>
+    </tr>
   </tbody>
 </table>
 </div>
@@ -65,11 +70,13 @@ cd FEMaster</code></pre>
 <br>
 
 <p>
-  Eigen, Spectra, and argparse are header-only dependencies.
-  The versions used by FEMaster can be installed with:
+  Eigen, Spectra, and argparse are header-only dependencies. Their setup is
+  identical on Windows, Linux, and macOS. The versions used by FEMaster can be
+  installed with:
 </p>
 
-<pre><code>cmake -E make_directory deps/include
+<pre><code># Header-only dependencies — Windows, Linux, and macOS
+cmake -E make_directory deps/include
 
 git clone --depth 1 --branch 5.0.1 https://gitlab.com/libeigen/eigen.git deps/eigen
 git clone --depth 1 --branch v1.0.1 https://github.com/yixuan/spectra.git deps/spectra
@@ -88,6 +95,46 @@ cmake -E copy_directory deps/argparse/include/argparse deps/include/argparse</co
     ├── Spectra/
     ├── argparse/
     └── unsupported/</code></pre>
+
+<br>
+
+<p><strong>LZ4</strong></p>
+
+<p>
+  LZ4 is a compiled dependency and must be installed separately. FEMaster uses
+  the system installation for FEMR field-data compression. Select the
+  installation instructions for the target platform below.
+</p>
+
+<p><strong>Ubuntu / Debian / WSL</strong></p>
+
+<pre><code># Install the LZ4 development headers and library
+sudo apt update
+sudo apt install liblz4-dev</code></pre>
+
+<p><strong>macOS</strong></p>
+
+<pre><code># Install LZ4 with Homebrew
+brew install lz4</code></pre>
+
+<p><strong>Windows</strong></p>
+
+<p>Run PowerShell as Administrator:</p>
+
+<pre><code># Clone, build, and install LZ4 system-wide
+git clone --depth 1 --branch v1.10.0 https://github.com/lz4/lz4.git deps/lz4
+
+cmake -S deps/lz4/build/cmake -B deps/lz4-build `
+    -DLZ4_BUILD_CLI=OFF
+
+cmake --build deps/lz4-build --config Release
+cmake --install deps/lz4-build --config Release</code></pre>
+
+<p>
+  The default Windows installation prefix is <code>C:\Program Files\LZ4</code>.
+  When using the shared library, add <code>C:\Program Files\LZ4\bin</code> to
+  <code>PATH</code> so that <code>lz4.dll</code> is available when FEMaster starts.
+</p>
 
 <br>
 
