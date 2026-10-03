@@ -39,29 +39,29 @@ cd FEMaster</code></pre>
       <td><a href="https://cmake.org/download/">CMake</a></td>
     </tr>
     <tr>
-      <td>C++ compiler</td>
-      <td>C++17 support</td>
+      <td>C/C++ compiler</td>
+      <td>C support for LZ4 and C++17 support for FEMaster</td>
       <td>Platform-specific</td>
     </tr>
     <tr>
       <td>Eigen</td>
-      <td>5.0.1 or higher</td>
+      <td>5.0.1, fetched by CMake</td>
       <td><a href="https://gitlab.com/libeigen/eigen">Eigen</a></td>
     </tr>
     <tr>
       <td>Spectra</td>
-      <td>1.0.1 or higher</td>
+      <td>1.2.0, fetched by CMake</td>
       <td><a href="https://github.com/yixuan/spectra">Spectra</a></td>
     </tr>
     <tr>
       <td>argparse</td>
-      <td>3.2 or higher</td>
+      <td>3.2, fetched by CMake</td>
       <td><a href="https://github.com/p-ranav/argparse">argparse</a></td>
     </tr>
     <tr>
       <td>LZ4</td>
-      <td>Development headers and library required for FEMR compression</td>
-      <td>Platform-specific; see below</td>
+      <td>1.10.0, fetched and built by CMake for FEMR compression</td>
+      <td>No separate installation required</td>
     </tr>
   </tbody>
 </table>
@@ -70,70 +70,31 @@ cd FEMaster</code></pre>
 <br>
 
 <p>
-  Eigen, Spectra, and argparse are header-only dependencies. Their setup is
-  identical on Windows, Linux, and macOS. The versions used by FEMaster can be
-  installed with:
+  CMake downloads the pinned Eigen, Spectra, argparse, and LZ4 sources through
+  FetchContent during configuration. Eigen, Spectra, and argparse are header-only;
+  LZ4 is built as a static library with FEMaster. No manual cloning, copying,
+  system LZ4 installation, or LZ4 runtime DLL is required.
 </p>
 
-<pre><code># Header-only dependencies — Windows, Linux, and macOS
-cmake -E make_directory deps/include
-
-git clone --depth 1 --branch 5.0.1 https://gitlab.com/libeigen/eigen.git deps/eigen
-git clone --depth 1 --branch v1.0.1 https://github.com/yixuan/spectra.git deps/spectra
-git clone --depth 1 --branch v3.2 https://github.com/p-ranav/argparse.git deps/argparse
-
-cmake -E copy_directory deps/eigen/Eigen deps/include/Eigen
-cmake -E copy_directory deps/eigen/unsupported deps/include/unsupported
-cmake -E copy_directory deps/spectra/include/Spectra deps/include/Spectra
-cmake -E copy_directory deps/argparse/include/argparse deps/include/argparse</code></pre>
-
-<p>This creates:</p>
-
-<pre><code>deps/
-└── include/
-    ├── Eigen/
-    ├── Spectra/
-    ├── argparse/
-    └── unsupported/</code></pre>
-
-<br>
-
-<p><strong>LZ4</strong></p>
-
 <p>
-  LZ4 is a compiled dependency and must be installed separately. FEMaster uses
-  the system installation for FEMR field-data compression. Select the
-  installation instructions for the target platform below.
+  The first configuration needs network access. Dependencies are stored under
+  <code>build/&lt;preset&gt;/_deps</code> by default and reused on subsequent
+  configurations. The exact versions for the checked-out revision are defined
+  in <code>CMakeLists.txt</code>. GoogleTest is fetched only when
+  <code>FEMASTER_BUILD_TESTS=ON</code>.
 </p>
 
-<p><strong>Ubuntu / Debian / WSL</strong></p>
+<p>
+  For predownloaded source trees, use FetchContent overrides. For example:
+</p>
 
-<pre><code># Install the LZ4 development headers and library
-sudo apt update
-sudo apt install liblz4-dev</code></pre>
-
-<p><strong>macOS</strong></p>
-
-<pre><code># Install LZ4 with Homebrew
-brew install lz4</code></pre>
-
-<p><strong>Windows</strong></p>
-
-<p>Run PowerShell as Administrator:</p>
-
-<pre><code># Clone, build, and install LZ4 system-wide
-git clone --depth 1 --branch v1.10.0 https://github.com/lz4/lz4.git deps/lz4
-
-cmake -S deps/lz4/build/cmake -B deps/lz4-build `
-    -DLZ4_BUILD_CLI=OFF
-
-cmake --build deps/lz4-build --config Release
-cmake --install deps/lz4-build --config Release</code></pre>
+<pre><code>cmake --preset &lt;preset&gt; -DFETCHCONTENT_SOURCE_DIR_EIGEN=/path/to/eigen</code></pre>
 
 <p>
-  The default Windows installation prefix is <code>C:\Program Files\LZ4</code>.
-  When using the shared library, add <code>C:\Program Files\LZ4\bin</code> to
-  <code>PATH</code> so that <code>lz4.dll</code> is available when FEMaster starts.
+  Equivalent overrides are available for <code>SPECTRA</code>,
+  <code>ARGPARSE</code>, <code>LZ4</code>, and <code>GOOGLETEST</code>.
+  Supply every required source tree when configuring without network access.
+  <code>FETCHCONTENT_BASE_DIR</code> changes the dependency download directory.
 </p>
 
 <br>
@@ -346,8 +307,7 @@ cmake --install deps/lz4-build --config Release</code></pre>
 
 <p>Configure and build with:</p>
 
-<pre><code>cmake --preset &lt;preset&gt; `
-    -DFEMASTER_DEPS_INCLUDE_DIR="$PWD\deps\include"
+<pre><code>cmake --preset &lt;preset&gt;
 
 cmake --build --preset &lt;preset&gt;</code></pre>
 
@@ -476,8 +436,7 @@ cmake --build --preset &lt;preset&gt;</code></pre>
 
 <p>Configure and build with:</p>
 
-<pre><code>cmake --preset &lt;preset&gt; \
-    -DFEMASTER_DEPS_INCLUDE_DIR="$PWD/deps/include"
+<pre><code>cmake --preset &lt;preset&gt;
 
 cmake --build --preset &lt;preset&gt;</code></pre>
 
@@ -548,8 +507,7 @@ cmake --build --preset &lt;preset&gt;</code></pre>
 
 <p>Configure and build with:</p>
 
-<pre><code>cmake --preset &lt;preset&gt; \
-    -DFEMASTER_DEPS_INCLUDE_DIR="$PWD/deps/include"
+<pre><code>cmake --preset &lt;preset&gt;
 
 cmake --build --preset &lt;preset&gt;</code></pre>
 
@@ -574,7 +532,6 @@ cmake --build --preset &lt;preset&gt;</code></pre>
 <pre><code>LIBOMP_PREFIX="$(brew --prefix libomp)"
 
 cmake --preset &lt;preset&gt; \
-    -DFEMASTER_DEPS_INCLUDE_DIR="$PWD/deps/include" \
     -DCMAKE_PREFIX_PATH="$LIBOMP_PREFIX" \
     -DOpenMP_CXX_FLAGS="-Xpreprocessor -fopenmp -I$LIBOMP_PREFIX/include" \
     -DOpenMP_CXX_LIB_NAMES=omp \
@@ -593,3 +550,26 @@ cmake --build --preset &lt;preset&gt;</code></pre>
 <br>
 
 </details>
+
+<br>
+
+<h1>4. Build output and version</h1>
+
+<p>
+  Preset builds place the executable in <code>build/&lt;preset&gt;/bin/FEMaster</code>
+  (or <code>FEMaster.exe</code> on Windows). Multi-configuration builds use a
+  configuration subdirectory, such as <code>bin/Release</code>.
+</p>
+
+<p>
+  CMake reads the project version directly from <code>src/core/version.h</code>.
+  The automatic patch-version workflow updates this header; manual version
+  changes also belong there. CMake reconfigures when the header changes, keeping
+  the build summary and executable version in sync.
+</p>
+
+<p>
+  With <code>FEMASTER_STATIC_RUNTIME=ON</code>, Windows builds use the same static
+  compiler runtime for FEMaster and its compiled dependencies. No separate
+  runtime setting is needed for LZ4 or GoogleTest.
+</p>
